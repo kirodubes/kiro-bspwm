@@ -52,7 +52,11 @@ run numlockx on                                      # Enable numlock on login
 run sxhkd -c ~/.config/bspwm/sxhkd/sxhkdrc
 
 # ── Volume control ────────────────────────────────────────────────────────────
-#run volumeicon                                       # PipeWire/PulseAudio volume tray (disabled)
+# volctl 1.x only offers a StatusNotifierItem icon; the polybar tray is XEmbed.
+# snixembed bridges the two. --fork returns once it owns the watcher name, so
+# volctl finds it at start-up.
+command -v snixembed >/dev/null && ! pgrep -x snixembed >/dev/null && snixembed --fork
+run volctl                                           # PipeWire/PulseAudio volume tray
 
 # ── Wallpaper ─────────────────────────────────────────────────────────────────
 # Restore the last wallpaper set by feh (saved to ~/.fehbg automatically).

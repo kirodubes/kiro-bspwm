@@ -1,0 +1,12 @@
+# Re-hide the upstream bspwm session after an install/upgrade restores /usr/share/xsessions/bspwm.desktop.
+# Keeps "Kiro bspwm" the only selectable bspwm entry. See /usr/bin/kiro-bspwm-hide-upstream-session.
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/xsessions/bspwm.desktop
+
+[Action]
+Description = Hiding upstream bspwm session (Kiro bspwm is the supported entry)...
+When = PostTransaction
+Exec = /usr/bin/kiro-bspwm-hide-upstream-session

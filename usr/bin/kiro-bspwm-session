@@ -1,0 +1,26 @@
+#!/bin/sh
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose:
+#   Session entry point for Kiro bspwm (kiro-bspwm.desktop): gives a user
+#   who has no Kiro bspwm config yet the one from /etc/skel, then starts
+#   bspwm exactly as the upstream session does.
+# Why:
+#   /etc/skel only reaches users created after the desktop was installed;
+#   without ~/.config/bspwm/bspwmrc, bspwm starts with no sxhkd and no keybindings: the user is stuck.
+#   kiro-seed-config (kiro-system-files) copies the missing paths and never
+#   overwrites; guarded, since this package does not depend on kiro-system-files.
+#   No set -e: nothing before the exec may stop the login.
+#####################################################################
+
+[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/bspwm .config/polybar || true
+
+# SDDM sets DESKTOP_SESSION to this entry's file name (kiro-bspwm); Kiro's scripts key on the plain name
+# (polybar's launch.sh picks the bar by it, the rofi powermenus log out by it). Found on picard: no bar.
+export DESKTOP_SESSION=bspwm
+
+exec bspwm "$@"

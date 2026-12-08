@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro Bspwm" login entry.** It creates the config folder at login when it is missing (a desktop installed after the user was made never got it from skel), and the plain upstream entry is hidden by a pacman hook.
+- Volume tray icon: volctl (with snixembed).
+- bspwm, sxhkd, polybar, kiro-polybar and feh are now dependencies, so the login works however the package was installed.
+
+### Technical Details
+- Promoted from the testing twin kiro-bspwm-nemesis (cef9218): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the `etc/` + `usr/` copy, the runtime `depends` and the hide step in `readme.install`.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/bspwm/autostart.sh`
+- `usr/bin/kiro-bspwm-hide-upstream-session`
+- `usr/bin/kiro-bspwm-session`
+- `usr/share/libalpm/hooks/kiro-bspwm-hide-upstream-session.hook`
+- `usr/share/xsessions/kiro-bspwm.desktop`
+
 ## 2026.10.25
 
 ### Desktops on every monitor

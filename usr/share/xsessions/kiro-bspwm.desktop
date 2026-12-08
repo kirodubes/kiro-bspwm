@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Kiro Bspwm
+Comment=Kiro bspwm edition (bspwm with Kiro's config, created at login when missing)
+Exec=kiro-bspwm-session
+Type=Application
+DesktopNames=bspwm
