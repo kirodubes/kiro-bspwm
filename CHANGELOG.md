@@ -8,6 +8,10 @@
   and kiro-chadwm do.
   The same change is in the twin kiro-bspwm-nemesis, so a later promotion keeps it.
 - Removed the floating window rule for `Arcolinux-calamares-tool.py`, an ArcoLinux tool Kiro never ships.
+- **Ctrl+Alt+H opens the new Kiro TWM Tweak Tool**: resolution, wallpaper, gap, border width and border colours.
+  The package now depends on `kiro-twm-tweak-tool`.
+- **bspwmrc runs `~/.config/bspwm/kiro-settings.sh`**, the settings the tool saves.
+  The same change is in the twin kiro-bspwm-nemesis.
 
 ### Technical Details
 - Right after the polkit agent: `[ -d /run/archiso/bootmnt ] && ! pgrep -x calamares >/dev/null && calamares_polkit -d -style kvantum`.
@@ -15,10 +19,15 @@
   to remove it after the install. After the polkit agent, because `calamares_polkit` asks for the password through
   pkexec. The `pgrep` guard keeps a reload of the autostart from opening a second installer.
 - Existing users keep their own config (skel is copied once): only new users and fresh installs get the line.
+- Hook right after the last `bspc config` line: `[ -f …/kiro-settings.sh ] && sh …/kiro-settings.sh`. Run with `sh`,
+  not sourced, so a broken file cannot stop the rest of bspwmrc (tested with missing, broken and valid files).
+  Existing users get the same line from the tool's "Add settings hook" button.
 
 ### Files Modified
 - `etc/skel/.config/bspwm/autostart.sh`
 - `etc/skel/.config/bspwm/bspwmrc`
+- `etc/skel/.config/bspwm/sxhkd/sxhkdrc`
+- `etc/skel/.config/bspwm/keybindings.txt`
 
 ## 2026.12.08
 

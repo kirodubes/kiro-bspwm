@@ -35,6 +35,7 @@
   ctrl + alt + f            firefox
   ctrl + alt + g            chromium
   ctrl + alt + o            opera
+  ctrl + alt + h            kiro-twm-tweak-tool (resolution, wallpaper, gaps, borders)
   ctrl + alt + i            kiro-iso-builder
   ctrl + alt + d            obs
   super + e                 code (editor)

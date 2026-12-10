@@ -157,6 +157,10 @@ ctrl + alt + g
 ctrl + alt + i
     kiro-iso-builder
 
+#Kiro TWM Tweak Tool (resolution, wallpaper, gaps, borders)
+ctrl + alt + h
+    kiro-twm-tweak-tool
+
 #Firefox
 ctrl + alt + f
      firefox
