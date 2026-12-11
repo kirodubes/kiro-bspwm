@@ -367,11 +367,11 @@ XF86AudioStop
 
 #Brightness up
 XF86MonBrightnessUp
-    xbacklight -inc 10
+    brightnessctl -c backlight set +10%
 
 #Brightness down
 XF86MonBrightnessDown
-    xbacklight -dec 10
+    brightnessctl -c backlight set 10%-
 
 #########################
 #        POLYBAR        #
