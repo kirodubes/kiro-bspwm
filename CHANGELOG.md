@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026.12.17
+
+### What Changed
+- The compositor starts as `fastcompmgr -c -C`, at login and from the Super+G toggle: no shadow on dock windows.
+  A look with a dock (KiroTux premium app) started Plank, and its tall window got a shadow that drew a horizontal
+  line across the wallpaper, seen in the KiroTux Bspwm release images. `-C` keeps the dock and drops only its shadow.
+- The package recipe depends on `xfce4-notifyd` (autostart runs it; without kiro-xfce nothing installed it).
+
+### Technical Details
+- Tested on picard 2026-12-17: Night Owl look (Plank as `_NET_WM_WINDOW_TYPE_DOCK`), screenshot with `-c` vs `-c -C`:
+  the only difference is the shadow band (rows 847-863) above the dock and the bottom edge.
+- kiro-twm-tweak-tool's `restart_compositor()` restarts with the running process's own argv, so `-C` survives a
+  resolution change.
+
+### Files Modified
+- etc/skel/.config/bspwm/autostart.sh
+- etc/skel/.config/bspwm/scripts/fastcompmgr-toggle.sh
+
 ## 2026.12.11
 
 ### What Changed

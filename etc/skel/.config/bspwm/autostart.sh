@@ -47,7 +47,8 @@ run /usr/lib/xfce4/notifyd/xfce4-notifyd             # Desktop notification daem
 # ── Compositor ────────────────────────────────────────────────────────────────
 # Provides transparency, shadows and smooth window rendering.
 # fastcompmgr is the lightweight default; toggle with super+g. One at a time.
-run fastcompmgr -c
+# -C: no shadow on dock windows; Plank's tall window otherwise draws a line across the wallpaper (2026-12-17)
+run fastcompmgr -c -C
 
 # ── Keyboard ──────────────────────────────────────────────────────────────────
 run numlockx on                                      # Enable numlock on login
