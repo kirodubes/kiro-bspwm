@@ -62,6 +62,10 @@ super + F12
 super + ctrl + s
     kiro-keybindings
 
+#Gaming Tweak Tool (Premium when installed)
+super + ctrl + shift + g
+    gaming-tweak-tool
+
 #Code
 super + e
     code

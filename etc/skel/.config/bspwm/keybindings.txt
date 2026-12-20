@@ -29,6 +29,7 @@
   alt + F2                  xfce4-appfinder (collapsed)
   alt + F3                  xfce4-appfinder
   super + ctrl + s          kiro-keybindings (this cheatsheet)
+  super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
   super + F1                vivaldi (browser)
   super + w                 vivaldi (browser)
   ctrl + alt + v            vivaldi (browser)
