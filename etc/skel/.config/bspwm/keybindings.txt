@@ -30,6 +30,7 @@
   alt + F3                  xfce4-appfinder
   super + ctrl + s          kiro-keybindings (this cheatsheet)
   super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
+  super + ctrl + shift + v  virtual-machine-tweak-tool (QEMU, VirtualBox)
   super + F1                vivaldi (browser)
   super + w                 vivaldi (browser)
   ctrl + alt + v            vivaldi (browser)
